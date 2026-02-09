@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_emt_employee_user,emt employee user,model_emt_employee,base.group_user,1,1,1,1
+access_emt_department_user,emt department user,model_emt_department,base.group_user,1,1,1,1

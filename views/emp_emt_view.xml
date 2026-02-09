@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_empemt_list" model="ir.ui.view">
+        <field name="name">emt.employee.list</field>
+        <field name="model">emt.employee</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" string="Employee Name"/>
+                <field name="joining_date" string="Joining Date"/>
+                <field name="salary" string="Salary"/>
+                <field name="state" string="State"/>
+                <field name="active" string="Active"/>
+                <field name="department_id" string="Department"/>
+                <field name="skill_ids" string="Skills"/>
+                <field name="high_salary"/>
+
+                <field name="currency_id"/>
+                <field name="amount"/>
+
+                <field name="reference_id"/>
+
+
+            </list>
+        </field>
+    </record>
+
+<!-- Form View -->
+
+<record id="view_emp_form" model="ir.ui.view">
+    <field name="name">emt.employee.form</field>
+    <field name="model">emt.employee</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group>
+                    <field name="name"/>
+                    <field name="department_id"/>
+                    <field name="state"/>
+                    <field name="salary"/>
+                    <field name="joining_date"/>
+                    <field name="description" widget="html" placeholder="Add detailed description here..."/>
+                    <field name="priority"/>
+                    <field name="photo" widget="image" class="oe_avatar"/>
+                    <field name="notes" placeholder="Enter project notes here..."/>
+                    <field name="high_salary" readonly="1"/>
+                    
+                    <field name="currency_id"/>
+                    <field name="amount"/>
+
+                    <field name="reference_id"/>
+                    <field name="name_seq"/>
+
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+<!-- kanban -->
+
+<record id="view_emp_kanban" model="ir.ui.view">
+    <field name="name">emt.employee.kanban</field>
+    <field name="model">emt.employee</field>
+    <field name="arch" type="xml">
+        <kanban>
+            <templates>
+                <t t-name="kanban-box">
+                    <div class="oe_kanban_global_click">
+                        <strong><field name="name"/></strong>
+                        <div><field name="department_id"/></div>
+                    </div>
+                </t>
+            </templates>
+        </kanban>
+    </field>
+</record>
+
+
+<record id="seq_custom_order" model="ir.sequence">
+    <field name="name">Custom Order</field>
+    <field name="code">custom.order</field>
+    <field name="prefix">CO/%(year)s/</field>
+    <field name="padding">4</field>
+</record>
+
+
+    <!-- action -->
+
+    <record id="action_emt_employee" model="ir.actions.act_window">
+        <field name="name">Employeetalent</field>
+        <field name="res_model">emt.employee</field>
+        <field name="view_mode">list,form,kanban</field>
+    </record>
+
+    <!-- Menue -->
+    <menuitem id="menu_emt_root" name="EMT"/>
+
+    <menuitem
+        id="menu_emt_employee"
+        name="Employee"
+        parent="menu_emt_root"
+        action="action_emt_employee"
+        />
+</odoo>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <record id="view_empemt_list" model="ir.ui.view">
+<field name="name">emt.employee.list</field>
+<field name="model">emt.employee</field>
+<field name="arch" type="xml">
+
+<list>
+<field name="name" string="Employee Name"></field>
+<field name="joining_date" string="Joining Date"></field>
+<field name="salary" string="Salary"></field>
+<field name="state" string="State"></field>
+<field name="active" string="Active"></field>
+<field name="department_id" string="Department"></field>
+<field name="skill_ids" string="Skills"></field>
+</list>
+
+</field>
+
+</record> -->
